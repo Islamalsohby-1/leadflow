@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeadFlow Intelligence</title>
+  <style>
+    :root{--bg:#f5f7fb;--surface:#fff;--sidebar:#111827;--text:#172033;--muted:#68758a;--line:#e5e9f2;--primary:#635bff;--primary2:#5048dc;--green:#16866f;--red:#d84b65;--amber:#b7791f;--nav:248px}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,textarea,select{font:inherit}.app{min-height:100vh;display:grid;grid-template-columns:var(--nav) 1fr}.sidebar{background:var(--sidebar);color:#fff;padding:24px 16px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;padding:0 8px 25px;font-size:18px;font-weight:750}.brandmark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#7c73ff,#50c9d8);display:grid;place-items:center;font-size:12px}.nav{display:grid;gap:5px}.navbutton{border:0;background:transparent;color:#aeb8ca;border-radius:9px;padding:10px 12px;text-align:left;display:flex;gap:10px;align-items:center}.navbutton:hover,.navbutton.active{background:#252e40;color:#fff}.sidebarfoot{margin-top:auto;color:#8e99ad;font-size:11px;padding:12px 8px}.statusdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#42d79a;margin-right:6px}
+    main{min-width:0;padding:28px 34px 50px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.topbar h1{font-size:24px;margin:0;letter-spacing:-.03em}.topbar p{margin:3px 0 0;color:var(--muted);font-size:13px}.account{display:flex;align-items:center;gap:9px}.avatar{width:32px;height:32px;border-radius:50%;background:#dedcff;color:#5048dc;display:grid;place-items:center;font-weight:700}.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 10px;color:var(--muted);font-size:12px}
+    .view{display:none}.view.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat,.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}.stat{padding:16px}.statlabel{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}.statvalue{font-size:27px;font-weight:750;margin-top:5px}.statmeta{font-size:11px;color:var(--green);margin-top:3px}
+    .grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,.7fr);gap:16px}.panelhead{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panelhead h2{font-size:14px;margin:0}.panelbody{padding:17px}.muted{color:var(--muted)}
+    .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:10px;border-bottom:1px solid var(--line)}td{padding:11px 10px;border-bottom:1px solid #edf0f6;font-size:12px}tr:last-child td{border-bottom:0}.tag{display:inline-block;border-radius:999px;background:#eef0ff;color:#5048dc;padding:3px 7px;font-size:10px}.tag.failed{background:#fff0f2;color:#b53d55}.tag.deterministic{background:#edf8f5;color:#16866f}
+    textarea{width:100%;min-height:250px;resize:vertical;border:1px solid #dce2ed;border-radius:9px;padding:14px;color:var(--text);outline:none}textarea:focus,input:focus,select:focus{border-color:#918bff;box-shadow:0 0 0 3px rgba(99,91,255,.1)}.editoractions{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.switchline{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px}.switchline input{accent-color:var(--primary)}.btn{border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 12px;font-weight:650}.btn.primary{border-color:var(--primary);background:var(--primary);color:#fff}.btn.danger{color:var(--red);border-color:#f1c5cd}.btn:disabled{opacity:.6}.examples{display:flex;gap:7px;margin-top:12px}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 9px;color:var(--muted);font-size:11px}
+    .resultempty{min-height:330px;display:grid;place-items:center;text-align:center;color:var(--muted)}.resultgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.field{border:1px solid var(--line);border-radius:8px;padding:9px 10px}.fieldlabel{color:var(--muted);font-size:10px;text-transform:uppercase}.fieldvalue{margin-top:3px;overflow-wrap:anywhere}.missing{grid-column:1/-1;background:#fff9ec;border-color:#f2dfad}.raw{margin-top:12px}
+    .toolbar{display:flex;gap:8px;margin-bottom:12px}.toolbar input,.toolbar select{border:1px solid #dce2ed;border-radius:8px;background:#fff;padding:8px 10px}.toolbar input{flex:1}.records td .rowaction{border:0;background:transparent;color:var(--primary);margin-right:8px}.pagination{display:flex;justify-content:flex-end;gap:8px;padding-top:10px}
+    .settingsgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.setting{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}.setting h3{margin:0 0 5px}.setting p{color:var(--muted);font-size:12px}.formlabel{display:block;font-size:11px;color:var(--muted);margin:13px 0 5px}.setting input,.setting select{width:100%;border:1px solid #dce2ed;border-radius:8px;padding:9px}.providerstate{display:flex;align-items:center;gap:8px;padding:10px;border-radius:8px;background:#f8f9fc;font-size:12px}
+    .toast{position:fixed;right:24px;bottom:24px;background:#172033;color:#fff;border-radius:9px;padding:11px 14px;opacity:0;transform:translateY(12px);transition:.2s}.toast.show{opacity:1;transform:none}.loading{display:flex;align-items:center;gap:8px;color:var(--muted)}.spinner{width:16px;height:16px;border:2px solid #d9dcff;border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    .login-overlay{position:fixed;inset:0;background:#111827;z-index:100;display:grid;place-items:center}.login-card{width:min(390px,calc(100% - 32px));background:#fff;border-radius:14px;padding:28px}.login-card h1{margin:0 0 6px;font-size:22px}.login-card p{color:var(--muted);font-size:12px}.login-card input{width:100%;border:1px solid #dce2ed;border-radius:8px;padding:10px;margin:14px 0}.login-card button{width:100%}.login-error{color:#d84b65;font-size:12px;margin-top:8px}.hidden{display:none!important}
+    @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.settingsgrid{grid-template-columns:1fr}}@media(max-width:720px){.app{grid-template-columns:1fr}.sidebar{position:static}.nav{grid-template-columns:repeat(4,1fr)}.navbutton span{display:none}main{padding:20px 15px}.stats{grid-template-columns:1fr 1fr}.topbar p{display:none}.account{display:none}.resultgrid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="login-overlay" id="loginOverlay">
+  <form class="login-card" id="loginForm">
+    <h1>LeadFlow access</h1>
+    <p>Enter the application access token configured on the server.</p>
+    <input id="loginToken" type="password" autocomplete="current-password" required>
+    <button class="btn primary" type="submit">Sign in</button>
+    <div class="login-error" id="loginError"></div>
+  </form>
+</div>
+<div class="app">
+  <aside class="sidebar"><div class="brand"><div class="brandmark">LF</div>LeadFlow</div>
+    <nav class="nav">
+      <button class="navbutton active" data-view="dashboard">▦ <span>Dashboard</span></button>
+      <button class="navbutton" data-view="submit">＋ <span>New inquiry</span></button>
+      <button class="navbutton" data-view="records">▤ <span>Customers</span></button>
+      <button class="navbutton" data-view="settings">⚙ <span>Settings</span></button>
+    </nav>
+    <div class="sidebarfoot"><span class="statusdot"></span><span id="sideStatus">Checking services</span></div>
+  </aside>
+  <main>
+    <div class="topbar"><div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Operations overview and processing performance</p></div><div class="account"><div class="pill" id="providerPill">LLM: checking</div><div class="avatar">LF</div></div></div>
+
+    <section class="view active" id="dashboard">
+      <div class="stats">
+        <div class="stat"><div class="statlabel">Total inquiries</div><div class="statvalue" id="sTotal">—</div><div class="statmeta">All processed records</div></div>
+        <div class="stat"><div class="statlabel">Successful</div><div class="statvalue" id="sSuccess">—</div><div class="statmeta">Extraction completed</div></div>
+        <div class="stat"><div class="statlabel">Failed</div><div class="statvalue" id="sFailed">—</div><div class="statmeta">Needs attention</div></div>
+        <div class="stat"><div class="statlabel">Average time</div><div class="statvalue" id="sTime">—</div><div class="statmeta">Per extraction</div></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><div class="panelhead"><h2>Recent inquiries</h2><button class="btn" data-goto="records">View all</button></div><div class="tablewrap" id="recentTable"></div></div>
+        <div class="panel"><div class="panelhead"><h2>Processing mix</h2></div><div class="panelbody" id="mix"></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="submit">
+      <div class="grid2">
+        <div class="panel"><div class="panelhead"><h2>New inquiry</h2></div><div class="panelbody">
+          <textarea id="message" aria-label="Customer inquiry" placeholder="Paste an inquiry received by email, web form, WhatsApp, or phone…"></textarea>
+          <div class="editoractions"><label class="switchline"><input id="useLlm" type="checkbox"> Use configured LLM extraction</label><button class="btn primary" id="processBtn">Process inquiry</button></div>
+          <div class="examples"><button class="chip" data-example="complete">Complete example</button><button class="chip" data-example="messy">Messy example</button></div>
+        </div></div>
+        <div class="panel"><div class="panelhead"><h2>Extraction preview</h2><span id="resultStatus" class="muted">Waiting</span></div><div class="panelbody" id="resultOutput"><div class="resultempty">Submit an inquiry to preview structured data.</div></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="records">
+      <div class="panel"><div class="panelhead"><h2>Customer records</h2><button class="btn" id="exportBtn">Export JSON</button></div><div class="panelbody">
+        <div class="toolbar"><input id="search" placeholder="Search message or extracted data"><select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div>
+        <div class="tablewrap records" id="recordsTable"></div>
+      </div></div>
+    </section>
+
+    <section class="view" id="settings">
+      <div class="settingsgrid">
+        <div class="setting"><h3>Groq API</h3><p>OpenAI-compatible free/developer-tier inference. Exact limits and model availability depend on your account.</p><div class="providerstate" id="providerState">Checking provider…</div>
+          <label class="formlabel" for="modelInput">Model</label><input id="modelInput" value="llama-3.3-70b-versatile" readonly>
+          <label class="formlabel">API key</label><input type="password" value="Configured by server environment" readonly>
+          <p>Set <code>GROQ_API_KEY</code> in the server environment or <code>.env</code>. Restart the application after changing it.</p>
+        </div>
+        <div class="setting"><h3>Processing preferences</h3><p>The default deterministic extractor remains available without an API key.</p>
+          <label class="formlabel" for="defaultMode">Default mode</label><select id="defaultMode"><option value="deterministic">Deterministic (recommended fallback)</option><option value="groq">Groq, if configured</option></select>
+          <button class="btn primary" id="saveSettings" style="margin-top:16px">Save preferences</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const lfToken=()=>sessionStorage.getItem("leadflowToken")||"";
+const rawFetch=window.fetch.bind(window);
+const lfFetch=(url,options={})=>rawFetch(url,{...options,headers:{...(options.headers||{}),Authorization:"Bearer "+lfToken()}});
+window.fetch=lfFetch;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+async function authenticate(){const token=$("#loginToken").value;const r=await lfFetch("/api/login",{method:"POST",headers:{'Content-Type':"application/json"},body:JSON.stringify({token})});if(!r.ok){$("#loginError").textContent="Invalid access token.";return}sessionStorage.setItem("leadflowToken",token);$("#loginOverlay").classList.add("hidden");loadDashboard();health()}
+$("#loginForm").onsubmit=async e=>{e.preventDefault();await authenticate()};
+if(sessionStorage.getItem("leadflowToken"))$("#loginOverlay").classList.add("hidden");
+const titles={dashboard:["Dashboard","Operations overview and processing performance"],submit:["New inquiry","Submit and structure a raw customer message"],records:["Customer records","Search, review, edit, export, and delete inquiries"],settings:["Settings","Provider and application preferences"]};
+const examples={complete:"Hello, I'm Ahmed from Cairo. We are looking for a CRM system for our company. We have around 25 employees and our budget is approximately $500 monthly. We need something implemented within two weeks. Please contact me at ahmed@example.com.",messy:"hi im mohamed from alexandria need chatbot for my shop budget maybe 200-300 dollars call me 01012345678 asap"};
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function toast(v){const el=$("#toast");el.textContent=v;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2400)}
+function nav(view){ $$(".view").forEach(v=>v.classList.toggle("active",v.id===view));$$(".navbutton").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("#pageTitle").textContent=titles[view][0];$("#pageSubtitle").textContent=titles[view][1];if(view==="dashboard")loadDashboard();if(view==="records")loadRecords();if(view==="settings")loadSettings()}
+$$(".navbutton").forEach(b=>b.onclick=()=>nav(b.dataset.view));$$("[data-goto]").forEach(b=>b.onclick=()=>nav(b.dataset.goto));
+async function health(){try{const d=await (await fetch("/health")).json();$("#sideStatus").textContent=d.database==="connected"?"Services operational":"Database unavailable";$("#providerPill").textContent=d.llm?.configured?"LLM: configured":"LLM: not configured"}catch{$("#sideStatus").textContent="Server unavailable"}}
+async function loadDashboard(){try{const d=await (await fetch("/api/dashboard")).json();$("#sTotal").textContent=d.total;$("#sSuccess").textContent=d.success;$("#sFailed").textContent=d.failed;$("#sTime").textContent=d.average_processing_ms?`${d.average_processing_ms} ms`:"—";$("#recentTable").innerHTML=table(d.recent);$("#mix").innerHTML=Object.entries(d.modes||{}).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #edf0f6"><span>${esc(k)}</span><b>${v}</b></div>`).join("")||'<span class="muted">No processing records yet.</span>'}catch(e){toast("Dashboard unavailable")}}
+function table(rows){if(!rows?.length)return '<div class="panelbody muted">No inquiries yet.</div>';return `<table><thead><tr><th>ID</th><th>Inquiry</th><th>Mode</th><th>Status</th><th>Created</th></tr></thead><tbody>${rows.map(r=>`<tr><td>#${r.id}</td><td>${esc(r.original_message.slice(0,64))}${r.original_message.length>64?"…":""}</td><td><span class="tag ${esc(r.extraction_mode)}">${esc(r.extraction_mode)}</span></td><td><span class="tag ${r.status==="failed"?"failed":""}">${esc(r.status)}</span></td><td>${esc(r.created_at)}</td></tr>`).join("")}</tbody></table>`}
+const examplesEl={complete:examples.complete,messy:examples.messy};$$("[data-example]").forEach(b=>b.onclick=()=>{$("#message").value=examplesEl[b.dataset.example];$("#message").focus()});
+function flat(v){if(v==null)return "—";if(typeof v==="object"){if("value" in v){return v.value==null?"—":typeof v.value==="object"?JSON.stringify(v.value):String(v.value)}return JSON.stringify(v)}return String(v)}
+function renderResult(d){const e=d.extraction||{};const labels={customer_name:"Customer name",email:"Email",phone:"Phone",company:"Company",location:"Location",category:"Category",product_interest:"Product/service",requirements:"Requirements",company_size:"Company size",budget:"Budget",budget_currency:"Currency",urgency:"Urgency",sentiment:"Sentiment",additional_information:"Additional information"};let html='<div class="resultgrid">'+Object.entries(labels).map(([k,l])=>`<div class="field"><div class="fieldlabel">${l}</div><div class="fieldvalue">${esc(flat(e[k]))}</div></div>`).join("");if(e.missing_fields?.length)html+=`<div class="field missing"><div class="fieldlabel">Missing fields</div><div class="fieldvalue">${esc(e.missing_fields.join(", "))}</div></div>`;html+="</div><details class='raw'><summary>Raw response</summary><pre>"+esc(JSON.stringify(d,null,2))+"</pre></details>";$("#resultOutput").innerHTML=html}
+$("#processBtn").onclick=async()=>{const m=$("#message").value.trim();if(!m){toast("Enter an inquiry first.");return}const b=$("#processBtn");b.disabled=true;$("#resultStatus").innerHTML='<span class="loading"><i class="spinner"></i>Processing</span>';try{const r=await fetch("/api/extract",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:m,use_llm:$("#useLlm").checked})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Processing failed");renderResult(d);$("#resultStatus").textContent=`Saved #${d.inquiry_id}`;toast("Inquiry processed");health();loadDashboard()}catch(e){$("#resultStatus").textContent="Error";$("#resultOutput").innerHTML=`<div class="panelbody" style="color:#d84b65">${esc(e.message)}</div>`}finally{b.disabled=false}};
+let recordsCache=[];
+async function loadRecords(){try{const d=await (await fetch("/api/inquiries?limit=500")).json();recordsCache=d.inquiries||[];renderRecords()}catch{toast("Could not load records")}}
+function renderRecords(){const q=$("#search").value.toLowerCase();let rows=recordsCache.filter(r=>String(r.original_message+" "+JSON.stringify(r.extraction)).toLowerCase().includes(q));rows=$("#sort").value==="oldest"?rows.slice().reverse():rows;if(!rows.length){$("#recordsTable").innerHTML='<div class="panelbody muted">No matching records.</div>';return}$("#recordsTable").innerHTML=`<table><thead><tr><th>ID</th><th>Inquiry</th><th>Mode</th><th>Created</th><th>Actions</th></tr></thead><tbody>${rows.map(r=>`<tr><td>#${r.id}</td><td>${esc(r.original_message.slice(0,90))}</td><td><span class="tag">${esc(r.extraction_mode)}</span></td><td>${esc(r.created_at)}</td><td><button class="rowaction" data-edit="${r.id}">Edit</button><button class="rowaction" data-delete="${r.id}" style="color:#d84b65">Delete</button></td></tr>`).join("")}</tbody></table>`;$$("[data-delete]").forEach(b=>b.onclick=()=>deleteRecord(+b.dataset.delete));$$("[data-edit]").forEach(b=>b.onclick=()=>editRecord(+b.dataset.edit))}
+$("#search").oninput=renderRecords;$("#sort").onchange=renderRecords;
+async function deleteRecord(id){if(!confirm("Delete inquiry #"+id+"?"))return;const r=await fetch("/api/inquiries/"+id,{method:"DELETE"});if(r.ok){toast("Record deleted");loadRecords();loadDashboard()}else toast("Delete failed")}
+async function editRecord(id){
+  const r=recordsCache.find(x=>x.id===id);
+  if(!r)return;
+  const message=prompt("Edit original inquiry",r.original_message);
+  if(message===null)return;
+  const extraction=typeof r.extraction==="string"?JSON.parse(r.extraction):r.extraction;
+  const extractionText=prompt("Edit extraction JSON",JSON.stringify(extraction,null,2));
+  if(extractionText===null)return;
+  let parsed;
+  try{parsed=JSON.parse(extractionText)}catch{toast("Extraction JSON is invalid");return}
+  const response=await fetch("/api/inquiries/"+id,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({original_message:message,extraction:parsed})});
+  if(response.ok){toast("Record updated");loadRecords()}else toast("Update failed");
+}
+$("#exportBtn").onclick=async()=>{const r=await fetch("/api/inquiries/export");if(!r.ok){toast("Export failed");return}const blob=await r.blob();const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="leadflow-inquiries.json";a.click();URL.revokeObjectURL(url)};
+async function loadSettings(){try{const d=await (await fetch("/api/settings")).json();$("#providerState").innerHTML=d.configured?'Provider configured. Key present; connectivity is not verified by this page.':'API key not configured. Deterministic extraction remains available.';$("#modelInput").value=d.model||"llama-3.3-70b-versatile";$("#defaultMode").value=localStorage.leadflowDefaultMode||"deterministic"}catch{}}
+$("#saveSettings").onclick=()=>{localStorage.leadflowDefaultMode=$("#defaultMode").value;toast("Preferences saved on this device")};
+loadDashboard();health();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+[
+  {
+    "message": "My name is Ahmed Hassan. I run NileTech, an e-commerce company in Cairo. I need an AI chatbot for customer support. Our budget is $500 monthly. We need it urgently.",
+    "expected": {
+      "customer_name": "Ahmed Hassan",
+      "company": "NileTech",
+      "location": "Cairo",
+      "requested_service": "AI chatbot"
+    }
+  },
+  {
+    "message": "Hello, I'm looking for a CRM solution for my sales team. Can you send me pricing?",
+    "expected": {
+      "requested_service": "CRM solution"
+    }
+  },
+  {
+    "message": "hi im mohamed from alexandria need chatbot for my shop budget maybe 200-300 dollars call me 01012345678 asap",
+    "expected": {
+      "customer_name": "Mohamed",
+      "location": "Alexandria",
+      "requested_service": "AI chatbot"
+    }
+  }
+]
